@@ -906,7 +906,7 @@ def get_last_ride_html(activities, now=None):
 </div>"""
 
     if not activity:
-        return f"""<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Letzte Fahrt</title><style>body {{ font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f3f4f6; color: #111827; }}.card {{ box-sizing: border-box; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 14px; width: min(100%, 720px); }}.title {{ font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }}.meta {{ color: #6b7280; font-size: 0.95rem; margin-bottom: 12px; }}.message {{ color: #374151; font-size: 0.95rem; line-height: 1.5; }}</style></head><body><div class="card"><div class="title">Letzte Fahrt</div><div class="meta">{now.strftime('%d.%m.%Y %H:%M:%S')}</div><div class="message">Noch keine Daten verfügbar.</div></div>{data_block}</body></html>"""
+        return f"""<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Letzte Fahrt</title><style>body {{ font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f3f4f6; color: #111827; }}.reload-button {{ display: block; margin: 0 auto 12px; padding: 5px 9px; border: 1px solid #d1d5db; border-radius: 6px; background: white; color: #374151; cursor: pointer; font-size: 0.8rem; }}.card {{ box-sizing: border-box; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 14px; width: min(100%, 720px); }}.title {{ font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }}.meta {{ color: #6b7280; font-size: 0.95rem; margin-bottom: 12px; }}.message {{ color: #374151; font-size: 0.95rem; line-height: 1.5; }}</style></head><body><button class="reload-button" type="button" onclick="window.location.reload()">↻ Neu laden</button><div class="card"><div class="title">Letzte Fahrt</div><div class="meta">{now.strftime('%d.%m.%Y %H:%M:%S')}</div><div class="message">Noch keine Daten verfügbar.</div></div>{data_block}</body></html>"""
 
     name = escape(str(activity.get("name") or "Unbekannte Fahrt"))
     start_dt = _parse_activity_datetime(activity)
@@ -960,9 +960,12 @@ def get_last_ride_html(activities, now=None):
         .ride-day:not(.outside):hover .ride-day-tooltip {{ opacity: 1; }}
         .ride-calendar-footer {{ display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 5px; color: #9ca3af; font-size: 10px; }}
         .ride-calendar-footer .ride-day {{ width: 8px; height: 8px; }}
+        .reload-button {{ align-self: center; padding: 5px 9px; border: 1px solid #374151; border-radius: 6px; background: #111827; color: #d1d5db; cursor: pointer; font-size: 0.8rem; }}
+        .reload-button:hover {{ background: #1f2937; color: #f9fafb; }}
     </style>
 </head>
 <body>
+    <button class="reload-button" type="button" onclick="window.location.reload()">↻ Neu laden</button>
     <div class="card"><div class="title">{name}</div><div class="meta">{start_meta}</div><div class="stats"><div class="stat"><div class="label">Ø Geschwindigkeit</div><div class="value">{speed_kmh} km/h</div></div><div class="stat"><div class="label">Distanz</div><div class="value">{distance_km} km</div></div><div class="stat"><div class="label">Dauer</div><div class="value">{duration_text}</div></div></div><div class="footer">Letzte Aktualisierung: <span id="last-update" data-ts="{now.strftime('%Y-%m-%dT%H:%M:%S')}">{now.strftime('%d.%m.%Y %H:%M:%S')}</span> (<span id="last-update-relative">lade...</span>)</div></div>
     {data_block}
     <script>
